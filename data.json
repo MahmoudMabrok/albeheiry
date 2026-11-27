@@ -11,7 +11,7 @@
   "dailyOffers": [
     {
       "id": "offer-buffalo-butter",
-      "enabled": true,
+      "enabled": false,
       "badge": "عروض اليوم",
       "title": "زبدة جاموسي",
       "subtitle": "بسعر خاص اليوم",
@@ -22,7 +22,7 @@
     },
     {
       "id": "offer-breakfast-bundle",
-      "enabled": true,
+      "enabled": false,
       "badge": "عرض التوفير",
       "title": "عرض القشطة واللبن",
       "subtitle": "قشطة بلدي + لبن جاموسي",
@@ -37,21 +37,21 @@
       "id": "cow-milk",
       "icon": "assets/cow-milk.png",
       "title": "لبن بقري",
-      "price": 25,
+      "price": 30,
       "availability": true
     },
     {
       "id": "buffalo-milk",
       "icon": "assets/buffalo-milk.png",
       "title": "لبن جاموسي",
-      "price": 30,
+      "price": 45,
       "availability": true
     },
     {
       "id": "cow-butter",
       "icon": "assets/butter.png",
       "title": "زبدة بقري",
-      "price": 250,
+      "price": 280,
       "availability": true
     },
     {
@@ -65,22 +65,22 @@
       "id": "cottage-cheese",
       "icon": "assets/cottage-cheese.png",
       "title": "جبنة قريش طازجة",
-      "price": 85,
-      "availability": false,
+      "price": 100,
+      "availability": true,
       "unavailableText": "غير متوفر حالياً"
     },
     {
       "id": "baladi-cream",
       "icon": "assets/cream.png",
       "title": "قشطة بلدي",
-      "price": 130,
+      "price": 250,
       "availability": true
     },
     {
       "id": "baladi-eggs",
       "icon": "assets/eggs.png",
       "title": "بيض بلدي طازج",
-      "price": 6,
+      "price": 5.5,
       "availability": true
     }
   ]
