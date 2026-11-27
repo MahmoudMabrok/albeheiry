@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>البحيري للألبان | منتجات ألبان طبيعية</title>
+  <meta name="description" content="البحيري للألبان - منتجات ألبان طبيعية طازجة من المزرعة إلى بيتك" />
+  <meta name="theme-color" content="#12283A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="البحيري للألبان" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Dark Navy Header -->
+    <header class="top-header">
+      <div class="header-inner">
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="القائمة">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <div class="brand-lockup">
+          <!-- White line-art cow head SVG -->
+          <svg class="cow-logo" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 14C15 8 11 6 8 7C10 11 12 15 15 17" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M46 14C49 8 53 6 56 7C54 11 52 15 49 17" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 17C10 17 5 20 4 24C8 25 12 24 16 22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M48 17C54 17 59 20 60 24C56 25 52 24 48 22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 16C23 12 41 12 46 16L49 30C50 36 47 42 42 46C38 49 26 49 22 46C17 42 14 36 15 30L18 16Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="24.5" cy="26" r="2.2" fill="#FFFFFF"/>
+            <circle cx="39.5" cy="26" r="2.2" fill="#FFFFFF"/>
+            <path d="M20 35C22 32 42 32 44 35C46 39 43 46 32 46C21 46 18 39 20 35Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="26.5" cy="39.5" r="1.8" fill="#FFFFFF"/>
+            <circle cx="37.5" cy="39.5" r="1.8" fill="#FFFFFF"/>
+          </svg>
+
+          <div class="brand-text-wrap">
+            <h1 id="store-name" class="brand-title">البحيري للألبان</h1>
+            <svg class="brand-swoosh" viewBox="0 0 180 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 10C48 2 126 1 174 8" stroke="#5CB82B" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="header-spacer" aria-hidden="true"></div>
+      </div>
+
+      <!-- Bottom Curved Wave Edge -->
+      <svg class="header-wave" viewBox="0 0 440 24" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L440,0 L440,10 C330,26 150,2 0,18 Z" fill="#12283A"/>
+      </svg>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+      <!-- Hero Banner -->
+      <section class="hero-section" aria-label="تعريف المتجر">
+        <img id="hero-image" class="hero-img" src="assets/hero-dairy.png" alt="منتجات ألبان طبيعية طازجة" />
+        <div class="hero-gradient"></div>
+        <div class="hero-tagline-box">
+          <span id="shop-status-pill" class="shop-status-pill open">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="shop-status-text">مفتوح الآن</span>
+          </span>
+          <p id="store-tagline" class="hero-tagline">
+            <span>منتجات ألبان طبيعية</span>
+            <span class="tagline-row">
+              <span>من المزرعة إلى بيتك</span>
+              <svg class="heart-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4D9C28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Floating Search Bar -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#223442" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"/>
+            <line x1="16.65" y1="16.65" x2="21" y2="21"/>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="ابحث عن منتج ..."
+            aria-label="ابحث عن منتج"
+            autocomplete="off"
+          />
+          <button id="clear-search-btn" class="clear-search-btn hidden" type="button" aria-label="مسح البحث">×</button>
+        </div>
+      </div>
+
+      <!-- Daily Offers Carousel Section -->
+      <section id="daily-offer-section" class="daily-offer-section hidden" aria-label="عروض اليوم">
+        <div id="offers-carousel" class="offers-carousel" role="region" aria-label="العروض"></div>
+        <div id="offers-dots" class="offers-dots hidden" aria-label="مؤشرات العروض"></div>
+      </section>
+
+      <!-- Shop Closed Notice -->
+      <div id="closed-banner" class="closed-banner hidden" role="alert">
+        <span id="closed-banner-text">المحل مغلق حالياً، نستقبل طلباتكم قريباً</span>
+      </div>
+
+      <!-- Active Filter / Selection Status -->
+      <div id="draft-banner" class="draft-banner hidden">
+        <span>تتم المعاينة من التعديلات المحلية</span>
+        <button id="reset-draft-btn" type="button" class="reset-filter-btn">العودة للبيانات المنشورة</button>
+      </div>
+      <div id="filter-banner" class="filter-banner hidden">
+        <span id="filter-banner-text"></span>
+        <button id="reset-filter-btn" type="button" class="reset-filter-btn">عرض الكل</button>
+      </div>
+
+      <!-- Products List -->
+      <section class="products-section" aria-label="قائمة المنتجات">
+        <div id="loading-state" class="status-state">جاري تحميل المنتجات...</div>
+        <div id="error-state" class="status-state error hidden">
+          <p>تعذر تحميل بيانات المنتجات من ملف <code>data.json</code>.</p>
+          <button id="retry-btn" type="button" class="retry-btn">إعادة المحاولة</button>
+        </div>
+        <div id="empty-state" class="status-state hidden">لا توجد منتجات مطابقة لبحثك.</div>
+        <div id="items-list" class="items-list" role="list"></div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="bottom-dock">
+      <div class="bottom-bar">
+        <button id="order-now-btn" class="cta-order-btn" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" fill="#FFFFFF"/>
+            <circle cx="18" cy="20" r="1.5" fill="#FFFFFF"/>
+            <path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"/>
+          </svg>
+          <span>اطلب الآن</span>
+          <span id="cart-count-badge" class="cart-count-badge hidden">0</span>
+        </button>
+
+        <div class="bottom-divider" aria-hidden="true"></div>
+
+        <a id="phone-link" class="cta-phone-btn" href="tel:01016567411">
+          <span id="phone-text" dir="ltr">01016567411</span>
+          <svg class="phone-icon" width="18" height="18" viewBox="0 0 24 24" fill="#277911" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-out Navigation Drawer -->
+  <div id="drawer-overlay" class="overlay hidden" aria-hidden="true"></div>
+  <aside id="side-drawer" class="side-drawer" aria-label="قائمة المتجر" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 id="drawer-store-name">البحيري للألبان</h2>
+      <button id="close-drawer-btn" class="drawer-close-btn" type="button" aria-label="إغلاق القائمة">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-group">
+        <p class="drawer-label">تصفية حسب التوفر</p>
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all" type="button">كل المنتجات</button>
+          <button class="filter-pill" data-filter="available" type="button">المتوفر فقط</button>
+        </div>
+      </div>
+
+      <div class="drawer-group">
+        <p class="drawer-label">تواصل سريع</p>
+        <a id="drawer-phone-link" class="drawer-action-link" href="tel:01016567411">
+          <span>اتصال هاتفي:</span>
+          <strong dir="ltr" id="drawer-phone-text">01016567411</strong>
+        </a>
+        <a id="drawer-wa-link" class="drawer-action-link wa" href="https://wa.me/201016567411" target="_blank" rel="noopener noreferrer">
+          <span>تواصل عبر واتساب</span>
+          <strong>مراسلة فورية</strong>
+        </a>
+      </div>
+
+      <div class="drawer-group">
+        <p class="drawer-label">تثبيت وتحديث التطبيق</p>
+        <button id="install-pwa-btn" class="drawer-install-btn" type="button">تثبيت التطبيق على الهاتف</button>
+        <button id="refresh-data-btn" class="drawer-refresh-btn" type="button">تحديث القائمة من data.json</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Order Modal -->
+  <div id="modal-overlay" class="overlay hidden" aria-hidden="true"></div>
+  <div id="order-modal" class="order-modal hidden" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="modal-header">
+      <h2 id="order-modal-title">تأكيد الطلب</h2>
+      <button id="close-modal-btn" class="modal-close-btn" type="button" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-hint">اختر الكميات المطلوبة من المنتجات المتوفرة، ثم أرسل الطلب عبر واتساب أو اتصل بنا مباشرة:</p>
+      <div id="modal-items-list" class="modal-items-list"></div>
+
+      <div class="modal-customer-fields">
+        <input id="customer-name" type="text" placeholder="الاسم (اختياري)" aria-label="الاسم" />
+        <input id="customer-address" type="text" placeholder="العنوان للتوصيل (اختياري)" aria-label="العنوان" />
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="modal-total-row">
+        <span>الإجمالي التقديري</span>
+        <strong id="modal-total-price">0 جنيه</strong>
+      </div>
+      <div class="modal-footer-actions">
+        <button id="send-whatsapp-btn" class="modal-wa-btn" type="button">إرسال الطلب عبر واتساب</button>
+        <a id="modal-call-btn" class="modal-call-btn" href="tel:01016567411">اتصال مباشر</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

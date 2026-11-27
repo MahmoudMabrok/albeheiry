@@ -1,0 +1,87 @@
+{
+  "store": {
+    "name": "البحيري للألبان",
+    "tagline": "منتجات ألبان طبيعية\nمن المزرعة إلى بيتك",
+    "phone": "01016567411",
+    "whatsapp": "201016567411",
+    "currency": "جنيه",
+    "isOpen": true,
+    "closedMessage": "المحل مغلق حالياً، نستقبل طلباتكم قريباً"
+  },
+  "dailyOffers": [
+    {
+      "id": "offer-buffalo-butter",
+      "enabled": true,
+      "badge": "عروض اليوم",
+      "title": "زبدة جاموسي",
+      "subtitle": "بسعر خاص اليوم",
+      "price": 320,
+      "currency": "جنيه",
+      "icon": "assets/butter.png",
+      "availability": true
+    },
+    {
+      "id": "offer-breakfast-bundle",
+      "enabled": true,
+      "badge": "عرض التوفير",
+      "title": "عرض القشطة واللبن",
+      "subtitle": "قشطة بلدي + لبن جاموسي",
+      "price": 150,
+      "currency": "جنيه",
+      "icon": "assets/cream.png",
+      "availability": true
+    }
+  ],
+  "items": [
+    {
+      "id": "cow-milk",
+      "icon": "assets/cow-milk.png",
+      "title": "لبن بقري",
+      "price": 25,
+      "availability": true
+    },
+    {
+      "id": "buffalo-milk",
+      "icon": "assets/buffalo-milk.png",
+      "title": "لبن جاموسي",
+      "price": 30,
+      "availability": true
+    },
+    {
+      "id": "cow-butter",
+      "icon": "assets/butter.png",
+      "title": "زبدة بقري",
+      "price": 250,
+      "availability": true
+    },
+    {
+      "id": "buffalo-butter",
+      "icon": "assets/butter.png",
+      "title": "زبدة جاموسي",
+      "price": 320,
+      "availability": true
+    },
+    {
+      "id": "cottage-cheese",
+      "icon": "assets/cottage-cheese.png",
+      "title": "جبنة قريش طازجة",
+      "price": 85,
+      "availability": false,
+      "unavailableText": "غير متوفر حالياً"
+    },
+    {
+      "id": "baladi-cream",
+      "icon": "assets/cream.png",
+      "title": "قشطة بلدي",
+      "price": 130,
+      "availability": true
+    },
+    {
+      "id": "baladi-eggs",
+      "icon": "assets/eggs.png",
+      "title": "بيض بلدي طازج",
+      "price": 6,
+      "availability": true
+    }
+  ]
+}

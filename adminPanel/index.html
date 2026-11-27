@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <base href="../" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>لوحة التحكم | البحيري للألبان</title>
+  <meta name="theme-color" content="#12283A" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-brand">
+        <svg class="admin-brand-svg" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 14C15 8 11 6 8 7C10 11 12 15 15 17" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M46 14C49 8 53 6 56 7C54 11 52 15 49 17" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 17C10 17 5 20 4 24C8 25 12 24 16 22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M48 17C54 17 59 20 60 24C56 25 52 24 48 22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 16C23 12 41 12 46 16L49 30C50 36 47 42 42 46C38 49 26 49 22 46C17 42 14 36 15 30L18 16Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="24.5" cy="26" r="2.2" fill="#FFFFFF"/>
+          <circle cx="39.5" cy="26" r="2.2" fill="#FFFFFF"/>
+          <path d="M20 35C22 32 42 32 44 35C46 39 43 46 32 46C21 46 18 39 20 35Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="26.5" cy="39.5" r="1.8" fill="#FFFFFF"/>
+          <circle cx="37.5" cy="39.5" r="1.8" fill="#FFFFFF"/>
+        </svg>
+        <div>
+          <h1>لوحة التحكم</h1>
+          <p>البحيري للألبان</p>
+        </div>
+      </div>
+
+      <div class="admin-header-actions">
+        <span id="admin-session-pill" class="session-pill hidden"></span>
+        <a class="btn btn-secondary" href="index.html">عرض المتجر</a>
+        <button id="header-export-png-btn" class="btn btn-primary hidden" type="button">تصدير PNG</button>
+        <button id="logout-btn" class="btn btn-secondary hidden" type="button">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Minimal Token Gate -->
+  <section id="admin-auth-gate" class="auth-gate hidden" aria-label="تسجيل الدخول">
+    <form id="auth-form" class="auth-card" autocomplete="off">
+      <h2>تسجيل الدخول</h2>
+      <div class="field">
+        <input
+          id="auth-token"
+          type="password"
+          dir="ltr"
+          placeholder="••••••••••••"
+          aria-label="رمز الدخول"
+          required
+        />
+      </div>
+      <button id="auth-login-btn" class="btn btn-primary" type="submit">دخول</button>
+    </form>
+  </section>
+
+  <!-- Main Admin Dashboard -->
+  <main id="admin-dashboard" class="admin-container hidden">
+    <div class="stack-col">
+      <!-- Shop Status & Store Info -->
+      <section class="panel" aria-label="حالة المحل وبيانات المتجر">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">حالة المحل وبيانات المتجر</h2>
+            <p class="panel-subtitle">تحكم في فتح/إغلاق استقبال الطلبات وبيانات التواصل</p>
+          </div>
+        </div>
+
+        <label id="shop-open-banner" class="toggle-row shop-open-banner">
+          <span id="shop-open-label">حالة المحل الآن: مفتوح للطلبات</span>
+          <span class="switch">
+            <input id="store-is-open-input" type="checkbox" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <div class="field" style="margin-bottom: 10px;">
+          <label for="store-closed-msg-input">رسالة الإغلاق (تظهر للعملاء عند إغلاق المحل)</label>
+          <input id="store-closed-msg-input" type="text" placeholder="المحل مغلق حالياً، نستقبل طلباتكم قريباً" />
+        </div>
+
+        <div class="field-grid two-col">
+          <div class="field">
+            <label for="store-name-input">اسم المتجر</label>
+            <input id="store-name-input" type="text" />
+          </div>
+          <div class="field">
+            <label for="store-currency-input">العملة</label>
+            <input id="store-currency-input" type="text" />
+          </div>
+          <div class="field">
+            <label for="store-phone-input">رقم الهاتف</label>
+            <input id="store-phone-input" type="tel" dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="store-whatsapp-input">رقم واتساب (بكود الدولة)</label>
+            <input id="store-whatsapp-input" type="tel" dir="ltr" />
+          </div>
+        </div>
+        <div class="field" style="margin-top: 10px;">
+          <label for="store-tagline-input">الشعار (سطران)</label>
+          <textarea id="store-tagline-input" rows="2"></textarea>
+        </div>
+      </section>
+
+      <!-- Multiple Offers Carousel Editor -->
+      <section class="panel" aria-label="إدارة العروض (كاروسيل)">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">العروض اليومية (كاروسيل)</h2>
+            <p class="panel-subtitle">أضف أكثر من عرض ليظهر كشريط متحرك في الواجهة</p>
+          </div>
+          <button id="add-offer-btn" class="btn btn-primary" type="button">+ إضافة عرض</button>
+        </div>
+
+        <div id="admin-offers-list" class="admin-items-list"></div>
+      </section>
+
+      <!-- Products Editor -->
+      <section class="panel" aria-label="تعديل المنتجات">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">المنتجات والأسعار</h2>
+            <p class="panel-subtitle">عدّل الاسم أو السعر أو حالة التوفر أو الأيقونة مباشرة</p>
+          </div>
+          <button id="add-item-btn" class="btn btn-primary" type="button">+ إضافة منتج</button>
+        </div>
+
+        <div id="admin-items-list" class="admin-items-list"></div>
+      </section>
+
+      <!-- Save & Publish -->
+      <section class="panel" aria-label="حفظ ونشر البيانات">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">تصدير وحفظ البيانات</h2>
+            <p class="panel-subtitle">احفظ للمعاينة، أو صدّر ملف data.json أو انشر التحديث</p>
+          </div>
+        </div>
+
+        <div class="save-actions-grid">
+          <button id="workflow-publish-btn" class="btn btn-primary" type="button">نشر التحديث الآن</button>
+          <button id="save-preview-btn" class="btn btn-light" type="button">حفظ المعاينة في المتصفح</button>
+          <button id="download-json-btn" class="btn btn-outline" type="button">تحميل ملف data.json</button>
+          <button id="copy-json-btn" class="btn btn-outline" type="button">نسخ كود JSON</button>
+        </div>
+        <div style="margin-top: 8px;">
+          <button id="reset-default-btn" class="btn btn-danger" style="width: 100%;" type="button">استعادة data.json الأصلي</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right/Second Column in RTL: Live PNG Poster Preview & Export -->
+    <div class="stack-col">
+      <section class="panel" aria-label="تصدير قائمة الأسعار PNG">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">تصدير قائمة الأسعار كصورة (PNG)</h2>
+            <p class="panel-subtitle">معاينة عالية الدقة (1080px) جاهزة للنشر على واتساب وفيسبوك</p>
+          </div>
+        </div>
+
+        <div class="poster-options">
+          <label class="toggle-row">
+            <span>إظهار المنتجات غير المتوفرة في الصورة</span>
+            <span class="switch">
+              <input id="poster-show-unavailable" type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <label class="toggle-row">
+            <span>إظهار تاريخ اليوم في أعلى الصورة</span>
+            <span class="switch">
+              <input id="poster-show-date" type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="poster-preview-wrap">
+          <canvas id="price-poster-canvas" width="1080" height="1600"></canvas>
+        </div>
+
+        <div class="poster-actions">
+          <button id="download-png-btn" class="btn btn-primary" type="button">تحميل صورة الأسعار (PNG)</button>
+          <button id="share-png-btn" class="btn btn-light" type="button">مشاركة الصورة</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

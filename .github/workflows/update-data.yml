@@ -1,0 +1,51 @@
+name: Update Store Data
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload_b64:
+        description: "Base64-encoded JSON payload for data.json"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-data-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Decode and validate data.json
+        env:
+          PAYLOAD_B64: ${{ inputs.payload_b64 }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os
+
+          raw_b64 = os.environ["PAYLOAD_B64"].strip()
+          decoded = base64.b64decode(raw_b64).decode("utf-8")
+          parsed = json.loads(decoded)
+
+          if not isinstance(parsed, dict) or "items" not in parsed or "store" not in parsed:
+              raise SystemExit("Invalid payload: must contain 'store' and 'items'")
+
+          with open("data.json", "w", encoding="utf-8") as f:
+              json.dump(parsed, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print("Successfully validated and wrote data.json")
+          PY
+
+      - name: Commit and push data.json
+        run: |
+          git config user.name "Al-Behiry Admin Bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet data.json; then
+            echo "No changes to data.json"
+          else
+            git add data.json
+            git commit -m "chore: update data.json from admin"
+            git push
+          fi
