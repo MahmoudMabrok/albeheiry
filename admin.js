@@ -1080,15 +1080,6 @@
     return JSON.stringify(dataState, null, 2) + "\n";
   }
 
-  function encodeUtf8Base64(text) {
-    const bytes = new TextEncoder().encode(text);
-    let binary = "";
-    bytes.forEach((b) => {
-      binary += String.fromCharCode(b);
-    });
-    return btoa(binary);
-  }
-
   async function downloadPosterPng() {
     await renderPosterCanvas();
     els.posterCanvas.toBlob((blob) => {
@@ -1216,7 +1207,7 @@
     els.workflowPublishBtn.textContent = "جاري النشر...";
 
     try {
-      const payload_b64 = encodeUtf8Base64(exportJsonString());
+      const payload = exportJsonString();
       const res = await fetch(url, {
         method: "POST",
         headers: {
@@ -1226,7 +1217,7 @@
         },
         body: JSON.stringify({
           ref: TARGET_BRANCH,
-          inputs: { payload_b64 },
+          inputs: { payload },
         }),
       });
 

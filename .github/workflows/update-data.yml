@@ -3,8 +3,8 @@ name: Update Store Data
 on:
   workflow_dispatch:
     inputs:
-      payload_b64:
-        description: "Base64-encoded JSON payload for data.json"
+      payload:
+        description: "Plain JSON payload for data.json"
         required: true
         type: string
 
@@ -18,16 +18,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Decode and validate data.json
+      - name: Validate and write data.json
         env:
-          PAYLOAD_B64: ${{ inputs.payload_b64 }}
+          PAYLOAD: ${{ inputs.payload }}
         run: |
           python3 - <<'PY'
-          import base64, json, os
+          import json, os
 
-          raw_b64 = os.environ["PAYLOAD_B64"].strip()
-          decoded = base64.b64decode(raw_b64).decode("utf-8")
-          parsed = json.loads(decoded)
+          raw = os.environ["PAYLOAD"].strip()
+          parsed = json.loads(raw)
 
           if not isinstance(parsed, dict) or "items" not in parsed or "store" not in parsed:
               raise SystemExit("Invalid payload: must contain 'store' and 'items'")
